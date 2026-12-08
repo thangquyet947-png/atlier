@@ -2,8 +2,9 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Atelier Khởi Nghiệp — Game Thời Trang 2D</title>
+  <meta name="claude:search" content="Game mô phỏng quản lý tiệm thời trang nữ 2D bằng tiếng Việt. Người chơi tạo thương hiệu, đặt váy từ nhà thiết kế, bày kệ, thương lượng giá với khách VIP và mở chi nhánh ở 8 quốc gia. Giao diện sang trọng tông vàng đen, chơi trên điện thoại. Giống các game tycoon cửa hàng." />
   <meta name="description" content="Tự lập thương hiệu thời trang riêng, bày váy lên kệ 2D, thương lượng với khách VIP và mở rộng chi nhánh ra 8 quốc gia." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Atelier Khởi Nghiệp — Game Thời Trang 2D" />
@@ -14,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: #EFECE6;
@@ -106,6 +108,21 @@
     .hud-pulse {
       animation: hudPulse 0.45s ease-out;
     }
+  
+    body{background:radial-gradient(1100px 600px at 50% -10%,#f8f1e4,#ebe3d3 60%,#d8cdb6)}
+    .game-device-frame{box-shadow:0 30px 80px -20px rgba(20,17,15,.5),0 0 0 1px rgba(197,160,89,.55),inset 0 0 0 1px rgba(255,255,255,.7)}
+    #screen-title h1{background:linear-gradient(90deg,#8c6d32,#f0d594,#8c6d32);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;letter-spacing:.02em}
+    @keyframes shine{to{background-position:200% center}}
+    #btn-play-now,#btn-confirm-create,#btn-enter-game{background:linear-gradient(135deg,#d4af63,#9b742b)!important;color:#14110f!important;box-shadow:0 8px 22px -6px rgba(184,142,62,.75)}
+    #canvas-wrap{box-shadow:inset 0 0 30px rgba(197,160,89,.25),0 6px 18px -6px rgba(20,17,15,.35)}
+    #beat{position:fixed;inset:0;z-index:80;background:rgba(10,8,6,.84);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
+    #beat .card{width:100%;max-width:400px;background:linear-gradient(160deg,#241e1a,#110f0d);border:1px solid #C5A059;border-radius:22px;padding:20px;color:#F5E6C8;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+    #beat .bs{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#C5A059;font-weight:700;margin:0}
+    #beat h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;margin:4px 0 10px}
+    #beat .bx{font-size:14px;line-height:1.6;margin:0 0 14px;color:#E8DCC4}
+    #beat button{display:block;width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1px solid #C5A059;background:#2a241f;color:#F5E6C8;font-weight:700;font-size:13px}
+    #beat button:first-of-type:not(:disabled){background:linear-gradient(135deg,#d4af63,#9b742b);color:#14110f}
+    #beat em{font-weight:500;opacity:.8}
   </style>
 </head>
 <body class="antialiased selection:bg-amber-200">
@@ -137,8 +154,7 @@
             Game Thời Trang 2D
           </span>
           <h1 class="font-serif-luxury text-3xl font-bold text-[#18181B] mt-2">
-            Atelier Khởi Nghiệp
-          </h1>
+            Atelier Khởi Nghiệp </h1><p class="text-xs text-[#78716C] mt-2 italic">Thừa kế tiệm may của bà ngoại, và một đối thủ đang chờ ngày bạn thất bại.</p>
         </div>
 
         <div class="flex flex-col gap-2.5">
@@ -894,6 +910,21 @@
       }
     ];
 
+    const P = (id, name, style, cost, price, sil, col, acc, pat, fab) => ({ id, name, style, cost: cost * 1e6, retailPrice: price * 1e6, silhouette: sil, customColor: col, accentColor: acc, pattern: pat, fabric: fab });
+    [
+      [0, P('p9', 'Đầm Sơ Mi Công Sở Kẻ Sọc', 'Thanh lịch', 12, 21, 'aline', '#E8EEF7', '#475569', 'pleat', 'Cotton lụa')],
+      [0, P('p10', 'Set Blazer Hồng Phấn', 'Hiện đại', 15, 26, 'vest', '#F9D5DE', '#9D174D', 'minimal', 'Tweed')],
+      [1, P('p11', 'Áo Dài Cách Tân Gấm Hoa', 'Cổ điển', 15, 26, 'sheath', '#B91C1C', '#FDE68A', 'floral', 'Gấm')],
+      [1, P('p12', 'Đầm Voan Dạ Tiệc Xanh Ngọc', 'Quyến rũ', 18, 30, 'gown', '#0F766E', '#FDE68A', 'drape', 'Voan')],
+      [2, P('p13', 'Jumpsuit Da Lộn Phóng Khoáng', 'Cá tính', 22, 37, 'vest', '#7C4A2D', '#FDE68A', 'minimal', 'Da lộn')],
+      [2, P('p14', 'Váy Denim Xếp Tầng', 'Cá tính', 18, 31, 'aline', '#3B5B8C', '#E2E8F0', 'pleat', 'Denim')],
+      [2, P('p15', 'Đầm Linen Thanh Lọc', 'Hiện đại', 19, 32, 'sheath', '#E7E0CF', '#78716C', 'minimal', 'Linen')],
+      [2, P('p16', 'Đầm Cut-out Kim Loại', 'Hiện đại', 26, 44, 'sheath', '#CBD5E1', '#C5A059', 'crystal', 'Satin kim loại')],
+      [3, P('p17', 'Đầm Đuôi Cá Đính Pha Lê', 'Quyến rũ', 32, 55, 'gown', '#1E3A8A', '#FDE047', 'crystal', 'Lụa đính đá')],
+      [3, P('p18', 'Đầm Cưới Ren Voan Dài', 'Thanh lịch', 34, 58, 'gown', '#FFFFFF', '#C5A059', 'lace', 'Ren Pháp')],
+      [3, P('p19', 'Áo Choàng Gấm Hoàng Cung', 'Cổ điển', 30, 50, 'vest', '#7F1D1D', '#FDE68A', 'floral', 'Gấm thêu')],
+      [3, P('p20', 'Đầm Lụa Vẽ Tay Độc Bản', 'Hiện đại', 29, 49, 'aline', '#F5D0FE', '#7E22CE', 'drape', 'Lụa vẽ tay')]
+    ].forEach(([i, p]) => DESIGNERS_CATALOG[i].pieces.push(p));
     const BASE_PIECES = DESIGNERS_CATALOG.flatMap(d => d.pieces.map(p => ({ ...p, designerName: d.name })));
     function getAllPieces() {
       return [...BASE_PIECES, ...(state.customDesigns || [])];
@@ -1072,6 +1103,7 @@
       { id: 'br_ae', flag: '🇦🇪', country: 'UAE', city: 'Dubai • Luxury Boulevard', cost: 420000000, dailyIncome: 42000000, starter: false }
     ];
 
+    GLOBAL_BRANCHES.forEach(b => { b.cost = Math.round(b.cost * 1.7); });
     const DECOR_CATALOG = [
       { id: 'dec_vase', name: 'Bình hoa Mẫu Đơn Trắng', icon: GOLD_SVG.dec_vase, cost: 20000000, desc: 'Tăng 15% tỉ lệ khách chọn váy' },
       { id: 'dec_mirror', name: 'Gương đồng mạ vàng', icon: GOLD_SVG.dec_mirror, cost: 35000000, desc: 'Khách vào Salon nhiều hơn' },
@@ -1451,7 +1483,7 @@
     }
 
     function getDailyRent() {
-      const base = 5000000 + (state.day - 1) * 400000;
+      const base = 9000000 + (state.day - 1) * 900000;
       const mgmtDiscount = Math.min(0.5, ((state.skills || {}).management || 0) * 0.10);
       return Math.round(base * (1 - mgmtDiscount));
     }
@@ -1629,7 +1661,7 @@
       const hairStyles = ['long', 'bob', 'updo', 'wavy', 'ponytail', 'pixie'];
 
       const isEditor = !rc.isSpy && state.reputation >= 12 && Math.random() < 0.12;
-      const isVip = !rc.isSpy && !isEditor && (rc.isVip || Math.random() < 0.18);
+      const isVip = !rc.isSpy && !isEditor && (rc.isVip || Math.random() < 0.06 + (state.luxuryIndex ?? 85) * 0.0014);
       const loyalty = (state.customerLoyalty || {})[rc.id] || 1;
 
       const w = canvasWrap.clientWidth || 380;
@@ -1771,7 +1803,7 @@
 
         if (spawnTimer <= 0 && customers.length < maxCustomers) {
           spawnCustomer();
-          let interval = state.unlockedDecor.includes('dec_mirror') ? 2.8 : 4.0;
+          let interval = state.unlockedDecor.includes('dec_mirror') ? 3.6 : 5.2;
           if (state.magazineBoostToday) interval *= 0.65;
           interval = interval / ((state.tiktokBoostToday || 1) * (1 + mktLvl * 0.15));
           spawnTimer = Math.max(1.0, interval);
@@ -1785,7 +1817,7 @@
         const c = customers[i];
         if (c.state === 'browsing') {
           const patRate = (state.storeUpgrades || []).includes('upg_lounge') ? 0.048 : 0.08;
-          c.patience = Math.max(0, c.patience - simDt * patRate);
+          c.patience = Math.max(0, c.patience - simDt * patRate * (1 + state.day * 0.025));
         }
 
         const dx = c.targetX - c.x;
@@ -1824,7 +1856,7 @@
                 const priceBonus = priceRatio < 1 ? 0.20 : (priceRatio > 1.05 ? -0.25 : 0);
                 if (shelf.price <= c.maxBudget + 6000000) {
                   const styleMatch = dress.style === c.prefStyle;
-                  const chance = Math.max(0.1, (styleMatch ? 0.85 : 0.45) + vaseBonus + priceBonus);
+                  const chance = Math.max(0.1, (styleMatch ? 0.85 : 0.45) + vaseBonus + priceBonus + ((state.luxuryIndex ?? 85) - 85) * 0.004);
                   if (Math.random() < chance) willSelect = true;
                 }
               }
@@ -2501,7 +2533,7 @@
           displayedMoney = state.money;
         }
         if (state.activeNav === 'salon') {
-          drawBoutiqueCanvas();
+          drawBoutiqueCanvas(); postFX();
         }
         document.getElementById('stat-clock').textContent = formatClock(state.dayMinutes);
       }
@@ -2509,6 +2541,13 @@
       requestAnimationFrame(gameLoop);
     }
 
+    function negChance(mode, c) {
+      const b = (state.unlockedDecor.includes('dec_chandelier') ? 0.08 : 0) + (state.hiredStaff.includes('staff_cashier') ? 0.15 : 0)
+        + ((state.skills || {}).service || 0) * 0.08 + (c.personality === 'Hào phóng' ? 0.12 : (c.personality === 'Kỹ tính' ? -0.08 : 0));
+      return mode === 'counter'
+        ? Math.min(0.92, 0.68 + b + (state.reputation - 10) * 0.004)
+        : Math.min(0.75, 0.30 + b + (state.reputation - 10) * 0.006);
+    }
     let mgBonusWon = false;
     function openCheckoutModal(customer) {
       activeCheckoutCustomer = customer;
@@ -2555,11 +2594,11 @@
         }
       }
 
-      document.getElementById('co-accept-title').textContent = `Đồng ý giảm ${pct}% (Tụt độ cao cấp)`;
+      document.getElementById('co-accept-title').textContent = `Đồng ý giảm ${pct}% (chắc chắn • −${pct >= 15 ? 14 : (pct >= 10 ? 9 : 5)} Độ cao cấp)`;
       document.getElementById('co-accept-price').textContent = formatShortVND(acceptPrice) + ' VNĐ';
-      document.getElementById('co-counter-sub').textContent = `Hợp tính Hào phóng • +${Math.min(95, 78 + staffBonus + skillBonus)}%`;
+      document.getElementById('co-counter-sub').textContent = `Tỉ lệ chốt ${Math.round(negChance('counter', customer) * 100)}% • khách ${customer.personality}`;
       document.getElementById('co-counter-price').textContent = formatShortVND(counterPrice) + ' VNĐ';
-      document.getElementById('co-firm-sub').textContent = `Hợp tính Sành điệu/Kỹ tính (Giữ giá)`;
+      document.getElementById('co-firm-sub').textContent = `Giữ giá • tỉ lệ chốt ${Math.round(negChance('firm', customer) * 100)}% • khách ${customer.personality}`;
       document.getElementById('co-firm-price').textContent = formatShortVND(basePrice) + ' VNĐ';
 
       document.getElementById('co-result-box').classList.add('hidden');
@@ -2587,14 +2626,14 @@
       if (mode === 'accept') {
         success = true;
         finalPrice = Math.round(basePrice * (1 - pct / 100));
-        const luxLoss = pct >= 15 ? 10 : (pct >= 10 ? 7 : 4);
+        const luxLoss = pct >= 15 ? 14 : (pct >= 10 ? 9 : 5);
         state.luxuryIndex = Math.max(20, (state.luxuryIndex ?? 85) - luxLoss);
         repDelta = c.isEditor ? 5 : 1;
         msg = c.isEditor
           ? `Tuyệt vời! Biên tập viên đã chốt đơn ${formatVND(finalPrice)} và hẹn đăng bài lên trang bìa ngày mai (+5 Uy tín)!`
           : `${c.name} rất vui vẻ thanh toán ${formatVND(finalPrice)}!`;
       } else if (mode === 'counter') {
-        const chance = Math.min(0.96, 0.78 + chandelierBonus + cashierBonus + serviceBonus + persBonus + (state.reputation - 10) * 0.004);
+        const chance = negChance('counter', c);
         if (Math.random() < chance) {
           success = true;
           finalPrice = Math.round(basePrice * 0.95);
@@ -2608,7 +2647,7 @@
           msg = `${c.name} vẫn thấy giá chưa ưng ý nên đành rời Salon.`;
         }
       } else {
-        const chance = Math.min(0.82, 0.38 + chandelierBonus + cashierBonus + serviceBonus + persBonus + (state.reputation - 10) * 0.006);
+        const chance = negChance('firm', c);
         if (Math.random() < chance) {
           success = true;
           finalPrice = basePrice;
@@ -3494,11 +3533,10 @@
       const salaries = getDailySalaries();
       const branchIncome = getDailyBranchIncome();
       const net = state.dayStats.revenue + branchIncome - rent - salaries;
-      state.money = state.money + branchIncome - rent - salaries;
+      const firstSettle = state.eodSettledDay !== state.day;
+      if (firstSettle) { state.eodSettledDay = state.day; state.money = state.money + branchIncome - rent - salaries; }
 
-      state.shelves.forEach(sh => {
-        if (sh.dressId && sh.stock > 0) {
-          sh.age = (sh.age || 0) + 1;
+      if (firstSettle) state.shelves.forEach(sh => { if (sh.dressId && sh.stock > 0) { sh.age = (sh.age || 0) + 1;
           if (sh.age >= 3) {
             sh.price = Math.max(8000000, Math.round(sh.price * 0.85 / 100000) * 100000);
           }
@@ -3517,7 +3555,7 @@
       document.getElementById('eod-balance').textContent = formatVND(state.money);
 
       if (!state.revenueHistory) state.revenueHistory = [];
-      state.revenueHistory.push({ day: state.day, rev: state.dayStats.revenue + branchIncome });
+      if (firstSettle) state.revenueHistory.push({ day: state.day, rev: state.dayStats.revenue + branchIncome });
       if (state.revenueHistory.length > 5) state.revenueHistory = state.revenueHistory.slice(-5);
       const maxRev = Math.max(10000000, ...state.revenueHistory.map(r => r.rev));
       document.getElementById('eod-chart').innerHTML = state.revenueHistory.map(r => {
@@ -4495,6 +4533,46 @@
       showScreen('title');
       requestAnimationFrame(gameLoop);
     });
+  
+    // ===== Hậu kỳ hình ảnh =====
+    const _dust = Array.from({ length: 28 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.5 + 0.6, v: Math.random() * 0.03 + 0.01, p: Math.random() * 6 }));
+    function postFX() {
+      const w = canvasWrap.clientWidth || 380, h = parseFloat(canvas.style.height) || 370, t = performance.now() / 1000, m = state.dayMinutes;
+      if (m >= 1020) { ctx.fillStyle = 'rgba(255,120,50,' + Math.min(0.17, (m - 1020) / 1400) + ')'; ctx.fillRect(0, 0, w, h); }
+      const g = ctx.createLinearGradient(0, 0, w * 0.5, h); g.addColorStop(0, 'rgba(255,236,190,.24)'); g.addColorStop(1, 'rgba(255,236,190,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(w * 0.12, 0); ctx.lineTo(w * 0.38, 0); ctx.lineTo(w * 0.9, h); ctx.lineTo(w * 0.42, h); ctx.fill();
+      _dust.forEach(p => { const y = (((p.y - t * p.v) % 1) + 1) % 1; ctx.fillStyle = 'rgba(255,225,150,' + (0.25 + 0.35 * Math.sin(t * 2 + p.p)) + ')'; ctx.beginPath(); ctx.arc(p.x * w + Math.sin(t + p.p) * 6, y * h, p.r, 0, 7); ctx.fill(); });
+      const v = ctx.createRadialGradient(w / 2, h / 2, h * 0.35, w / 2, h / 2, h * 0.85); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(20,12,4,.38)'); ctx.fillStyle = v; ctx.fillRect(0, 0, w, h);
+    }
+    // ===== Cốt truyện: đối thủ Madame Vân Hoàng =====
+    const BEATS = [
+      { id: 'b0', day: 1, s: 'Prologue • Lời dặn của bà', t: 'Tiệm Cũ Của Bà', x: '“Tiệm này bà giữ bằng chữ tín, không bằng tiền. Có kẻ thèm mảnh đất này từ lâu: Madame Vân Hoàng, chủ Nhà Mốt Hoàng Gia. Đừng bao giờ để bà ta thấy con run.” Bà mất, để lại chiếc máy may cũ, 80 triệu và một lá thư chưa bóc.', c: [['Thắp nén hương, mở cửa tiệm', 0, () => { state.reputation += 1; return 'Bạn lật tấm biển “Atelier”. Ngoài phố, một chiếc xe đen đỗ lại và nhìn vào rất lâu.'; }]] },
+      { id: 'b1', day: 2, s: 'Chương 1 • Lá thư chào mua', t: 'Lời Mời Ngọt Ngào', x: 'Madame Vân gửi hoa kèm thư: bà muốn mua 20% thương hiệu của bạn, trả ngay 45 triệu. “Chỉ là hợp tác thôi mà, cưng.”', c: [['Từ chối thẳng, giữ trọn thương hiệu', 0, () => { state.reputation += 3; state.luxuryIndex += 3; return 'Bà ta mỉm cười lạnh lùng: “Thú vị đấy. Ta sẽ chờ.” Báo chí bắt đầu nhắc tên bạn.'; }], ['Nhận 45 triệu cho nhanh', 0, () => { state.money += 45e6; state.reputation -= 5; state.luxuryIndex -= 8; return 'Tiền về, nhưng giới mộ điệu xì xào: “Atelier đã có người của Hoàng Gia.”'; }]] },
+      { id: 'b2', day: 4, s: 'Chương 1 • Cú chặn đầu tiên', t: 'Lô Lụa Mắc Kẹt Ở Cảng', x: 'Lô lụa tơ tằm của bạn bị giữ vì “thiếu giấy tờ”. Nhân viên cảng thì thầm: có người gọi điện trước đó, giọng rất sang trọng.', c: [['Chi 10 triệu lo đường dây khác', 10, () => { state.reputation += 2; return 'Hàng về đúng giờ. Bạn bắt đầu hiểu mình đang đấu với ai.'; }], ['Chờ giải quyết, không chạy chọt', 0, () => { state.reputation -= 3; state.luxuryIndex -= 3; return 'Khách chờ váy mới đến phát cáu. Bạn mất vài khách quen.'; }]] },
+      { id: 'b3', day: 6, s: 'Chương 2 • Con mắt phê bình', t: 'Vị Giám Khảo Bí Ẩn', x: 'Một người phụ nữ ăn mặc giản dị lặng lẽ xem từng chiếc váy, sờ từng đường chỉ rồi hỏi: “Cô định bán chữ tín hay bán giảm giá?”', c: [['Mời bà ấy một tách trà', 0, () => { if (state.luxuryIndex >= 75) { state.reputation += 6; return 'Bà là nhà phê bình quyền lực nhất giới mốt. Bài viết ca ngợi sự tinh tế của Atelier lên báo (+6 Uy tín).'; } state.reputation -= 4; return 'Bà lắc đầu: “Quá nhiều khuyến mãi, mất chất.” Bài viết khiến bạn mất uy tín (−4). Hãy giữ Độ cao cấp ≥75!'; }]] },
+      { id: 'b4', day: 9, s: 'Chương 2 • Bóng tối trong tiệm', t: 'Kẻ Do Thám Lộ Diện', x: 'Bạn bắt gặp cô thợ phụ mới tuyển chụp ảnh mẫu thiết kế gửi đi. Cô bật khóc: “Họ giữ con gái em làm con tin nợ nần…”', c: [['Phản công: tung tin Hoàng Gia sao chép mẫu', 8, () => { state.reputation += 3; state.luxuryIndex -= 4; return 'Dư luận dậy sóng. Bạn thắng một hiệp, nhưng danh tiếng không còn hoàn toàn trong sạch.'; }], ['Tha cho cô ấy, đường đường chính chính', 0, () => { state.reputation += 2; state.luxuryIndex += 4; return 'Cô ấy cúi đầu, thề trung thành. Câu chuyện nhân văn lan truyền khắp mạng.'; }]] },
+      { id: 'b5', day: 12, s: 'Chương 3 • Món nợ cũ', t: 'Ngân Hàng Gõ Cửa', x: 'Lá thư chưa bóc của bà hóa ra là giấy vay thế chấp tiệm: 35 triệu, đến hạn hôm nay. Người cho vay vừa đổi chủ, và chủ mới là một công ty vỏ bọc của Madame Vân.', c: [['Trả ngay 35 triệu, thoát khỏi bẫy', 35, () => { state.reputation += 2; return 'Bạn đặt xấp tiền lên bàn. Bà Vân mất con bài cuối cùng để ép bạn.'; }], ['Xin gia hạn, chịu phạt 8 triệu', 0, () => { state.money -= 8e6; state.reputation -= 5; return 'Họ gia hạn, nhưng tin “Atelier nợ nần” đã lan nhanh (−5 Uy tín).'; }]] },
+      { id: 'b6', day: 16, s: 'Chương 3 • Chiến thư', t: 'Màn Đấu Sàn Diễn', x: 'Madame Vân công khai thách: “Sàn diễn Fashion Week, tiệm của cô và Hoàng Gia. Ai thua phải rời phố này.”', c: [['Nhận lời, đầu tư 25 triệu', 25, () => { if (Math.random() < Math.min(0.85, 0.3 + state.reputation * 0.012)) { state.reputation += 12; state.money += 45e6; return 'Đèn sân khấu bật sáng. Bộ sưu tập của bạn khiến cả khán phòng đứng dậy. Bạn THẮNG (+12 Uy tín, +45 triệu).'; } state.reputation -= 8; return 'Một sự cố trang phục phút chót khiến bạn thua. Bà Vân mỉm cười lấy micro (−8 Uy tín). Hãy tăng Uy tín trước khi đấu!'; }], ['Từ chối, tập trung bán hàng', 0, () => { state.reputation -= 4; state.luxuryIndex -= 5; return 'Giới báo chí gọi bạn là “kẻ né tránh”. Bà Vân đắc thắng.'; }]] },
+      { id: 'b7', day: 22, s: 'Chương 4 • Quyết định cuối', t: 'Lời Cầu Hòa', x: 'Madame Vân đến tiệm một mình, tóc bạc đi nhiều. “Ta từng là học trò của bà cô. Hợp nhất đi, ta cho cô cả đế chế. Hoặc cô cứ giữ tiệm cũ.”', c: [['Hợp tác, nhận 60 triệu', 0, () => { state.money += 60e6; state.luxuryIndex -= 10; return 'Bạn có thêm vốn, nhưng chiếc máy may của bà đã nằm im trong tủ kính.'; }], ['Giữ độc lập, đi bằng đôi chân mình', 0, () => { state.reputation += 5; state.luxuryIndex += 5; return 'Bà Vân gật đầu rất khẽ: “Giống hệt bà cô.” Lần đầu tiên bà ta thua mà mỉm cười thật.'; }]] }
+    ];
+    function checkBeat() {
+      if (currentScreen !== 'game') return;
+      const el = document.getElementById('beat'); if (el.style.display === 'flex') return;
+      const d = state.beatsDone || (state.beatsDone = []);
+      const b = BEATS.find(b => state.day >= b.day && !d.includes(b.id)); if (b) showBeat(b);
+    }
+    function showBeat(b) {
+      const el = document.getElementById('beat'); el.style.display = 'flex';
+      el.innerHTML = '<div class="card pop-in"><p class="bs">' + b.s + '</p><h2>' + b.t + '</h2><p class="bx">' + b.x + '</p>' + b.c.map((c, i) => '<button data-i="' + i + '"' + (state.money < c[1] * 1e6 ? ' disabled' : '') + '>' + c[0] + (c[1] ? ' <em>(−' + c[1] + ' tr)</em>' : '') + '</button>').join('') + '</div>';
+      el.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+        const c = b.c[btn.dataset.i]; state.money -= c[1] * 1e6; const msg = c[2]();
+        state.reputation = Math.max(0, state.reputation); state.luxuryIndex = Math.max(20, Math.min(100, state.luxuryIndex));
+        state.beatsDone.push(b.id); saveState(); renderUI(); playSfx('bell');
+        el.innerHTML = '<div class="card pop-in"><p class="bs">' + b.s + '</p><h2>' + b.t + '</h2><p class="bx">' + msg + '</p><button id="beat-ok">Tiếp tục →</button></div>';
+        document.getElementById('beat-ok').onclick = () => { el.style.display = 'none'; el.innerHTML = ''; setTimeout(checkBeat, 250); };
+      });
+    }
+    ['btn-enter-game', 'btn-continue-game', 'btn-next-day'].forEach(id => document.getElementById(id).addEventListener('click', () => setTimeout(checkBeat, 600)));
   </script>
-</body>
+<div id="beat"></div></body>
 </html>
